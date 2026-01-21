@@ -42,6 +42,12 @@ export const constantRoutes = [
         component: () => import('@/views/dashboard/index'),
         name: 'Dashboard',
         meta: { title: 'dashboard', icon: 'dashboard', affix: true }
+      },
+      {
+        path: 'recommend',
+        component: () => import('@/views/recommend/index'),
+        name: 'Recommend',
+        meta: { title: '首页推荐位配置', icon: 'rank' }
       }
     ]
   }
