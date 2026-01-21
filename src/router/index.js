@@ -49,6 +49,21 @@ export const constantRoutes = [
 
 export const asyncRoutes = [
   {
+    path: '/recommend',
+    component: Layout,
+    redirect: '/recommend/index',
+    name: 'Recommend',
+    meta: { title: '推荐位配置', icon: 'dashboard' },
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/recommend/index'),
+        name: 'RecommendIndex',
+        meta: { title: '首页推荐位', noCache: true }
+      }
+    ]
+  },
+  {
     path: '/nested',
     component: Layout,
     redirect: '/nested/menu1',
