@@ -64,6 +64,7 @@
     <el-table
       v-else
       ref="dataTable"
+      :key="configVersion"
       :data="tableData"
       v-bind="$attrs"
       v-on="$listeners"
@@ -128,7 +129,8 @@ export default {
       columnManagerVisible: false,
       stylePanelVisible: false,
       internalConfig: null,
-      flashColumns: new Set()
+      flashColumns: new Set(),
+      configVersion: 0
     }
   },
   computed: {
@@ -141,7 +143,13 @@ export default {
     },
     currentStyle() {
       if (this.currentConfig && this.currentConfig.style) {
-        return this.currentConfig.style
+        return {
+          opacity: this.currentConfig.style.opacity ?? 1,
+          cellPadding: this.currentConfig.style.cellPadding ?? '10px',
+          borderWidth: this.currentConfig.style.borderWidth ?? '1px',
+          headerGradientStart: this.currentConfig.style.headerGradientStart ?? '#409EFF',
+          headerGradientEnd: this.currentConfig.style.headerGradientEnd ?? '#66B1FF'
+        }
       }
       return {
         opacity: 1,
@@ -253,6 +261,7 @@ export default {
           this.flashColumns.delete(prop)
         }, 1000)
       }
+      this.configVersion++
     },
     handleReorderColumns(newColumns) {
       const columnsWithOrder = newColumns.map((col, index) => ({
@@ -263,12 +272,14 @@ export default {
         tableKey: this.tableKey,
         columns: columnsWithOrder
       })
+      this.configVersion++
     },
     handleStyleChange(newStyle) {
       this.$store.dispatch('tableConfig/updateStyle', {
         tableKey: this.tableKey,
         style: newStyle
       })
+      this.configVersion++
     },
     async handleSaveConfig() {
       try {
@@ -291,6 +302,7 @@ export default {
         style: defaultStyle
       })
       this.$message.info('样式已重置')
+      this.configVersion++
     },
     getFlashClassName(prop) {
       return this.flashColumns.has(prop) ? 'column-flash' : ''

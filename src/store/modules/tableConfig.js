@@ -1,3 +1,4 @@
+import Vue from 'vue'
 import { getTableConfig, saveTableConfig } from '@/api/tableConfig'
 
 const state = {
@@ -7,27 +8,36 @@ const state = {
 
 const mutations = {
   SET_TABLE_CONFIG: (state, { tableKey, config }) => {
-    state.configs[tableKey] = config
+    Vue.set(state.configs, tableKey, JSON.parse(JSON.stringify(config)))
   },
   SET_CURRENT_TABLE_KEY: (state, tableKey) => {
     state.currentTableKey = tableKey
   },
   UPDATE_COLUMN_VISIBILITY: (state, { tableKey, prop, visible }) => {
     if (state.configs[tableKey]) {
-      const column = state.configs[tableKey].columns.find(c => c.prop === prop)
-      if (column) {
-        column.visible = visible
+      const columns = [...state.configs[tableKey].columns]
+      const columnIndex = columns.findIndex(c => c.prop === prop)
+      if (columnIndex !== -1) {
+        Vue.set(columns, columnIndex, {
+          ...columns[columnIndex],
+          visible
+        })
+        Vue.set(state.configs[tableKey], 'columns', columns)
       }
     }
   },
   UPDATE_COLUMNS_ORDER: (state, { tableKey, columns }) => {
     if (state.configs[tableKey]) {
-      state.configs[tableKey].columns = columns
+      Vue.set(state.configs[tableKey], 'columns', JSON.parse(JSON.stringify(columns)))
     }
   },
   UPDATE_STYLE: (state, { tableKey, style }) => {
     if (state.configs[tableKey]) {
-      state.configs[tableKey].style = { ...state.configs[tableKey].style, ...style }
+      const newStyle = {
+        ...state.configs[tableKey].style,
+        ...style
+      }
+      Vue.set(state.configs[tableKey], 'style', newStyle)
     }
   }
 }

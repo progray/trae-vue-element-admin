@@ -32,7 +32,7 @@
             <svg-icon icon-class="nested" class="drag-icon" />
           </span>
           <el-checkbox
-            :model-value="column.visible"
+            :checked="column.visible !== false"
             @change="(val) => handleToggleVisibility(column.prop, val)"
             class="column-checkbox"
           >
@@ -57,7 +57,7 @@
           <svg-icon icon-class="nested" class="drag-icon" />
         </span>
         <el-checkbox
-          :model-value="column.visible"
+          :checked="column.visible !== false"
           @change="(val) => handleToggleVisibility(column.prop, val)"
           class="column-checkbox"
         >
