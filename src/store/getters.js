@@ -10,7 +10,9 @@ const getters = {
   roles: state => state.user.roles,
   avatar: state => state.user.avatar,
   permission_routes: state => state.permission.routes,
-  addRoutes: state => state.permission.addRoutes
+  addRoutes: state => state.permission.addRoutes,
+  tableConfigs: state => state.tableConfig.configs,
+  currentTableKey: state => state.tableConfig.currentTableKey
 }
 
 export default getters
