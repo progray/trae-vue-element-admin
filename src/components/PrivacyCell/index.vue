@@ -11,11 +11,14 @@
     >
       <div class="cell-wrapper" @click="handleCellClick">
         <span class="privacy-content">
-          <slot>{{ displayValue }}</slot>
+          <template v-if="isTemporarilyVisible">
+            <span class="revealed-value">{{ formattedOriginalValue }}</span>
+          </template>
+          <slot v-else>{{ displayValue }}</slot>
         </span>
         
         <div 
-          v-if="isMasked && !isTemporarilyVisible" 
+          v-if="isFieldMaskedLocally && !isTemporarilyVisible" 
           class="privacy-overlay"
         >
           <svg 
@@ -92,8 +95,11 @@ export default {
     cellId() {
       return this.generateCellId(this.rowIndex, this.field)
     },
+    isFieldMaskedLocally() {
+      return this.isFieldMasked(this.row, this.field)
+    },
     isMasked() {
-      return this.isFieldMasked(this.row, this.field) || this.globalBlurEnabled
+      return this.isFieldMaskedLocally || this.globalBlurEnabled
     },
     isTemporarilyVisible() {
       return this.isCellTemporarilyVisible(this.cellId)
@@ -102,7 +108,7 @@ export default {
       return this.isCellLoading(this.cellId)
     },
     shouldShowTooltip() {
-      return this.isMasked && !this.isTemporarilyVisible
+      return this.isFieldMaskedLocally && !this.isTemporarilyVisible
     },
     canRequestView() {
       if (this.row && this.row._fieldPolicy && this.row._fieldPolicy[this.field]) {
@@ -110,16 +116,26 @@ export default {
       }
       return false
     },
-    displayValue() {
-      if (this.isTemporarilyVisible) {
-        return this.getOriginalValue(this.row, this.field)
+    originalValue() {
+      return this.getOriginalValue(this.row, this.field)
+    },
+    formattedOriginalValue() {
+      const origVal = this.originalValue
+      if (origVal === undefined || origVal === null || origVal === '') {
+        return ''
       }
+      if (this.field === 'salary') {
+        return '¥' + origVal
+      }
+      return origVal
+    },
+    displayValue() {
       return this.value || this.row[this.field] || ''
     },
     cellClasses() {
       const classes = []
       
-      if (this.isMasked && !this.isTemporarilyVisible) {
+      if ((this.isFieldMaskedLocally || this.globalBlurEnabled) && !this.isTemporarilyVisible) {
         classes.push('privacy-masked')
       }
       
@@ -131,7 +147,7 @@ export default {
         classes.push('privacy-loading')
       }
       
-      if (this.globalBlurEnabled) {
+      if (this.globalBlurEnabled && !this.isTemporarilyVisible) {
         classes.push('global-blur-active')
       }
       
@@ -213,13 +229,25 @@ export default {
   
   &.privacy-temporarily-visible {
     .privacy-content {
-      filter: none;
+      filter: none !important;
       user-select: auto;
       animation: privacy-reveal 0.5s ease-out;
     }
     
     .privacy-overlay {
       display: none;
+    }
+    
+    .revealed-value {
+      filter: none !important;
+      display: block;
+      width: 100%;
+      height: 100%;
+      line-height: 32px;
+    }
+    
+    .number-value {
+      filter: none !important;
     }
   }
   

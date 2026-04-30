@@ -241,6 +241,13 @@ export default {
       filter: blur(6px);
       transition: filter 0.3s ease;
     }
+    
+    .privacy-temporarily-visible {
+      .number-value,
+      .revealed-value {
+        filter: none !important;
+      }
+    }
   }
 }
 
