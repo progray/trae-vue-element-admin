@@ -24,18 +24,18 @@ const users = {
 
 const fieldPolicies = {
   'admin-token': {
-    salary: { visible: true, editable: true },
-    phone: { visible: true, editable: true },
-    email: { visible: true, editable: true },
-    idCard: { visible: true, editable: true },
-    bankCard: { visible: true, editable: true }
+    salary: { visible: false, editable: true, maskType: 'hash', canRequestView: true },
+    phone: { visible: false, editable: true, maskType: 'hash', canRequestView: true },
+    email: { visible: false, editable: true, maskType: 'hash', canRequestView: true },
+    idCard: { visible: false, editable: true, maskType: 'hash', canRequestView: true },
+    bankCard: { visible: false, editable: true, maskType: 'hash', canRequestView: true }
   },
   'editor-token': {
-    salary: { visible: false, editable: false, maskType: 'hash' },
-    phone: { visible: false, editable: false, maskType: 'hash' },
-    email: { visible: false, editable: false, maskType: 'hash' },
-    idCard: { visible: false, editable: false, maskType: 'hash' },
-    bankCard: { visible: false, editable: false, maskType: 'hash' }
+    salary: { visible: false, editable: false, maskType: 'hash', canRequestView: false },
+    phone: { visible: false, editable: false, maskType: 'hash', canRequestView: false },
+    email: { visible: false, editable: false, maskType: 'hash', canRequestView: false },
+    idCard: { visible: false, editable: false, maskType: 'hash', canRequestView: false },
+    bankCard: { visible: false, editable: false, maskType: 'hash', canRequestView: false }
   }
 }
 
