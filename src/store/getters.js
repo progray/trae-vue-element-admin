@@ -10,7 +10,14 @@ const getters = {
   roles: state => state.user.roles,
   avatar: state => state.user.avatar,
   permission_routes: state => state.permission.routes,
-  addRoutes: state => state.permission.addRoutes
+  addRoutes: state => state.permission.addRoutes,
+  fieldPolicy: state => state.privacy.fieldPolicy,
+  sensitiveFields: state => state.privacy.sensitiveFields,
+  globalBlurEnabled: state => state.privacy.globalBlurEnabled,
+  maskedFieldsCount: state => state.privacy.maskedFieldsCount,
+  temporaryVisibleCells: state => state.privacy.temporaryVisibleCells,
+  loadingCells: state => state.privacy.loadingCells,
+  isAdmin: state => state.user.roles.includes('admin')
 }
 
 export default getters
