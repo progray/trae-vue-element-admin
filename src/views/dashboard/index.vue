@@ -54,7 +54,7 @@
             {{ scope.row.status === 'active' ? '启用' : '禁用' }}
           </el-tag>
         </template>
-        <template slot="action" slot-scope="scope">
+        <template slot="action">
           <el-button type="text" size="small">编辑</el-button>
           <el-button type="text" size="small" style="color: #F56C6C">删除</el-button>
         </template>

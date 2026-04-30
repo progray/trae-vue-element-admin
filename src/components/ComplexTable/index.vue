@@ -302,7 +302,7 @@ export default {
 }
 </script>
 
-<style rel="stylesheet/scss" lang="scss" scoped>
+<style rel="stylesheet/scss" lang="scss">
 :root {
   --complex-table-bg: #f5f7fa;
   --complex-table-bg-hover: #e4e7ed;
@@ -338,97 +338,6 @@ export default {
   --complex-table-primary-rgb: 96, 165, 250;
 }
 
-.complex-table-container {
-  position: relative;
-  transition: opacity 0.3s ease;
-
-  .table-header-actions {
-    position: absolute;
-    top: -40px;
-    right: 10px;
-    z-index: 10;
-    display: flex;
-    gap: 8px;
-
-    .gear-btn,
-    .style-btn {
-      width: 32px;
-      height: 32px;
-      padding: 0;
-      border-radius: 50%;
-      background: var(--complex-table-bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-
-      &:hover {
-        background: var(--complex-table-bg-hover);
-        transform: scale(1.1);
-      }
-
-      &.has-hidden {
-        animation: pulse 2s infinite;
-      }
-
-      /deep/ .svg-icon {
-        width: 18px;
-        height: 18px;
-      }
-    }
-  }
-
-  .empty-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 80px 20px;
-    border: 1px dashed var(--complex-table-border-color);
-    border-radius: 4px;
-    background: var(--complex-table-empty-bg);
-
-    .empty-icon {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background: var(--complex-table-empty-icon-bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-
-      .empty-svg {
-        width: 40px;
-        height: 40px;
-        color: var(--complex-table-icon-color);
-      }
-    }
-
-    .empty-text {
-      font-size: 16px;
-      color: var(--complex-table-empty-text-color);
-      margin-bottom: 16px;
-    }
-  }
-
-  .customizable-table {
-    width: 100%;
-
-    /deep/ .el-table__header-wrapper th {
-      border-color: var(--table-border-width, 1px) !important;
-    }
-
-    /deep/ .el-table__body-wrapper td {
-      border-color: var(--table-border-width, 1px) !important;
-    }
-
-    /deep/ .column-flash {
-      animation: flashColumn 1s ease;
-    }
-  }
-}
-
 @keyframes pulse {
   0% {
     box-shadow: 0 0 0 0 rgba(var(--complex-table-primary-rgb), 0.4);
@@ -448,5 +357,102 @@ export default {
   50% {
     background-color: rgba(var(--complex-table-primary-rgb), 0.2) !important;
   }
+}
+</style>
+
+<style rel="stylesheet/scss" lang="scss" scoped>
+.complex-table-container {
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+
+.complex-table-container .table-header-actions {
+  position: absolute;
+  top: -40px;
+  right: 10px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+.complex-table-container .table-header-actions .gear-btn,
+.complex-table-container .table-header-actions .style-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--complex-table-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.complex-table-container .table-header-actions .gear-btn:hover,
+.complex-table-container .table-header-actions .style-btn:hover {
+  background: var(--complex-table-bg-hover);
+  transform: scale(1.1);
+}
+
+.complex-table-container .table-header-actions .gear-btn.has-hidden {
+  animation: pulse 2s infinite;
+}
+
+.complex-table-container .empty-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  border: 1px dashed var(--complex-table-border-color);
+  border-radius: 4px;
+  background: var(--complex-table-empty-bg);
+}
+
+.complex-table-container .empty-placeholder .empty-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--complex-table-empty-icon-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.complex-table-container .empty-placeholder .empty-icon .empty-svg {
+  width: 40px;
+  height: 40px;
+  color: var(--complex-table-icon-color);
+}
+
+.complex-table-container .empty-placeholder .empty-text {
+  font-size: 16px;
+  color: var(--complex-table-empty-text-color);
+  margin-bottom: 16px;
+}
+
+.complex-table-container .customizable-table {
+  width: 100%;
+}
+</style>
+
+<style rel="stylesheet/scss" lang="scss">
+.complex-table-container .table-header-actions .gear-btn .svg-icon,
+.complex-table-container .table-header-actions .style-btn .svg-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.complex-table-container .customizable-table .el-table__header-wrapper th {
+  border-color: var(--table-border-width, 1px) !important;
+}
+
+.complex-table-container .customizable-table .el-table__body-wrapper td {
+  border-color: var(--table-border-width, 1px) !important;
+}
+
+.complex-table-container .customizable-table .column-flash {
+  animation: flashColumn 1s ease;
 }
 </style>
