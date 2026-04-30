@@ -23,13 +23,13 @@ service.interceptors.request.use(
 service.interceptors.response.use(
   response => {
     const res = response.data
+    
     if (res.code !== 20000) {
       Message({
         message: res.message,
         type: 'error',
         duration: 5 * 1000
       })
-      // 50008: Illegal token; 50012: Other clients logged in; 50014: Token expired;
       if (res.code === 50008 || res.code === 50012 || res.code === 50014) {
         MessageBox.confirm('你已被登出，可以取消继续留在该页面，或者重新登录', '确定登出', {
           confirmButtonText: '重新登录',
@@ -43,6 +43,29 @@ service.interceptors.response.use(
       }
       return Promise.reject('error')
     } else {
+      if (res.data && res.data.fieldPolicy) {
+        store.dispatch('privacy/updateFieldPolicy', {
+          policy: res.data.fieldPolicy,
+          sensitiveFields: res.data.sensitiveFields
+        })
+      }
+      
+      if (res.data && res.data.list) {
+        let maskedCount = 0
+        res.data.list.forEach(item => {
+          if (item._fieldPolicy) {
+            Object.keys(item._fieldPolicy).forEach(field => {
+              if (!item._fieldPolicy[field].visible) {
+                maskedCount++
+              }
+            })
+          }
+        })
+        if (maskedCount > 0) {
+          store.dispatch('privacy/updateMaskedCount', maskedCount)
+        }
+      }
+      
       return response.data
     }
   },
