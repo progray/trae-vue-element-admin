@@ -1,11 +1,11 @@
 <template>
   <div :class="classObj" class="app-wrapper">
     <div v-if="device==='mobile'&&sidebar.opened" class="drawer-bg" @click="handleClickOutside" />
-    
+
     <transition name="sidebar-transition" mode="out-in">
-      <sidebar v-if="layoutMode !== 'top'" class="sidebar-container" :key="sidebarPosition" />
+      <sidebar v-if="layoutMode !== 'top'" :key="sidebarPosition" class="sidebar-container" />
     </transition>
-    
+
     <div :class="mainContainerClass" class="main-container">
       <div :class="{'fixed-header':fixedHeader}" class="header-wrapper">
         <navbar />
@@ -86,7 +86,7 @@ export default {
       position: fixed;
       top: 0;
     }
-    
+
     &.sidebar-right {
       flex-direction: row-reverse;
       .main-container {
@@ -99,7 +99,7 @@ export default {
         }
       }
     }
-    
+
     &.layout-top {
       flex-direction: column;
       .main-container {
@@ -114,7 +114,7 @@ export default {
         }
       }
     }
-    
+
     &.layout-mix {
       .sidebar-container {
         width: $sideBarWidth;
@@ -144,7 +144,7 @@ export default {
   .mobile .fixed-header {
     width: 100%;
   }
-  
+
   .sidebar-transition-enter-active,
   .sidebar-transition-leave-active {
     transition: all 0.3s ease;
@@ -154,7 +154,7 @@ export default {
     opacity: 0;
     transform: translateX(-20px);
   }
-  
+
   .header-wrapper {
     transition: all 0.3s ease;
   }

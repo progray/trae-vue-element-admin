@@ -1,16 +1,16 @@
 <template>
   <div class="navbar">
-    <hamburger 
-      v-if="layoutMode !== 'top'" 
-      :toggle-click="toggleSideBar" 
-      :is-active="sidebar.opened" 
-      class="hamburger-container" 
+    <hamburger
+      v-if="layoutMode !== 'top'"
+      :toggle-click="toggleSideBar"
+      :is-active="sidebar.opened"
+      class="hamburger-container"
     />
-    
+
     <transition name="fade-transition">
       <div v-if="layoutMode === 'top'" class="top-menu-container">
-        <div class="logo-top" v-if="showLogo">
-          <img :src="logoImg" class="logo-img" />
+        <div v-if="showLogo" class="logo-top">
+          <img :src="logoImg" class="logo-img">
           <span class="logo-text">{{ title }}</span>
         </div>
         <el-menu
@@ -21,40 +21,16 @@
           :active-text-color="variables.menuActiveText"
         >
           <template v-for="route in permission_routes">
-            <el-menu-item
-              v-if="!route.hidden && (!route.children || hasOneShowingChild(route.children))"
-              :key="route.path"
-              :index="resolvePath(route.path)"
-              @click="handleMenuClick(route)"
-            >
-              <svg-icon v-if="route.meta && route.meta.icon" :icon-class="route.meta.icon" />
-              <span>{{ generateTitle(route.meta && route.meta.title) }}</span>
-            </el-menu-item>
-            <el-submenu
-              v-else-if="!route.hidden && route.children && route.children.length > 0"
-              :key="route.path"
-              :index="resolvePath(route.path)"
-            >
-              <template slot="title">
-                <svg-icon v-if="route.meta && route.meta.icon" :icon-class="route.meta.icon" />
-                <span>{{ generateTitle(route.meta && route.meta.title) }}</span>
-              </template>
-              <el-menu-item
-                v-for="child in route.children"
-                :key="child.path"
-                :index="resolvePath(child.path)"
-                @click="handleMenuClick(child)"
-              >
-                <span>{{ generateTitle(child.meta && child.meta.title) }}</span>
-              </el-menu-item>
-            </el-submenu>
+            <template v-if="!route.hidden">
+              <top-menu-item :key="route.path" :item="route" :base-path="route.path" />
+            </template>
           </template>
         </el-menu>
       </div>
     </transition>
-    
+
     <breadcrumb v-if="showBreadcrumb && layoutMode !== 'top'" class="breadcrumb-container" />
-    
+
     <div class="right-menu">
       <template v-if="device!=='mobile'">
         <search class="right-menu-item" />
@@ -85,7 +61,6 @@
 </template>
 
 <script>
-import path from 'path'
 import { mapGetters, mapState } from 'vuex'
 import Breadcrumb from '@/components/Breadcrumb'
 import Hamburger from '@/components/Hamburger'
@@ -93,10 +68,10 @@ import Screenfull from '@/components/Screenfull'
 import SizeSelect from '@/components/SizeSelect'
 import LangSelect from '@/components/LangSelect'
 import Search from '@/components/HeaderSearch'
+import TopMenuItem from './TopMenuItem'
 import variables from '@/styles/variables.scss'
 import defaultSettings from '@/settings'
 import { generateTitle } from '@/utils/i18n'
-import { isExternal } from '@/utils/validate'
 
 export default {
   name: 'Navbar',
@@ -106,7 +81,8 @@ export default {
     Screenfull,
     SizeSelect,
     LangSelect,
-    Search
+    Search,
+    TopMenuItem
   },
   computed: {
     ...mapGetters([
@@ -146,24 +122,6 @@ export default {
     async logout() {
       await this.$store.dispatch('user/logout')
       this.$router.push(`/login?redirect=${this.$route.fullPath}`)
-    },
-    hasOneShowingChild(children = []) {
-      if (!children || children.length === 0) return true
-      const showingChildren = children.filter(item => !item.hidden)
-      return showingChildren.length <= 1
-    },
-    resolvePath(routePath) {
-      if (isExternal(routePath)) {
-        return routePath
-      }
-      return path.resolve('/', routePath)
-    },
-    handleMenuClick(route) {
-      if (isExternal(route.path)) {
-        window.open(route.path)
-      } else {
-        this.$router.push(route.path)
-      }
     }
   }
 }
@@ -171,26 +129,26 @@ export default {
 
 <style rel="stylesheet/scss" lang="scss" scoped>
   @import "~@/styles/variables.scss";
-  
+
   .top-menu-container {
     display: flex;
     align-items: center;
     height: 100%;
     padding-left: 20px;
-    
+
     .logo-top {
       display: flex;
       align-items: center;
       margin-right: 20px;
       padding-right: 20px;
       border-right: 1px solid rgba(0, 0, 0, 0.1);
-      
+
       .logo-img {
         width: 32px;
         height: 32px;
         vertical-align: middle;
       }
-      
+
       .logo-text {
         margin-left: 12px;
         font-size: 18px;
@@ -199,38 +157,38 @@ export default {
         white-space: nowrap;
       }
     }
-    
+
     .el-menu {
       border: none;
       background: transparent !important;
       height: 100%;
     }
-    
+
     .el-menu-item,
     .el-submenu__title {
       height: 100%;
       line-height: 50px;
       border-bottom: 3px solid transparent;
       transition: all 0.3s;
-      
+
       &:hover {
         background-color: rgba(64, 158, 255, 0.1) !important;
       }
-      
+
       &.is-active {
         border-bottom-color: $menuActiveText;
       }
     }
-    
+
     .el-submenu {
       height: 100%;
-      
+
       .el-menu {
         background: #fff !important;
       }
     }
   }
-  
+
   .fade-transition-enter-active,
   .fade-transition-leave-active {
     transition: opacity 0.3s ease;
