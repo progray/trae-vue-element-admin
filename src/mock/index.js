@@ -1,9 +1,11 @@
 import Mock from 'mockjs'
 import { param2Obj } from '@/utils'
 import user from './user'
+import userSettings from './userSettings'
 
 const mocks = [
-  ...user
+  ...user,
+  ...userSettings
 ]
 
 Mock.XHR.prototype.proxy_send = Mock.XHR.prototype.send

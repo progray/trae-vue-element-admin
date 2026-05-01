@@ -25,6 +25,9 @@ router.beforeEach(async(to, from, next) => {
       NProgress.done()
     } else {
       if (store.getters.roles && store.getters.roles.length > 0) {
+        if (!store.state.settings.settingsLoaded) {
+          await store.dispatch('settings/loadUserSettings')
+        }
         if (hasPermission(store.getters.roles, to.meta.roles)) {
           next()
         } else {
@@ -33,6 +36,7 @@ router.beforeEach(async(to, from, next) => {
       } else {
         try {
           const { roles } = await store.dispatch('user/getInfo')
+          await store.dispatch('settings/loadUserSettings')
           const accessRoutes = await store.dispatch('permission/generateRoutes', roles)
           router.addRoutes(accessRoutes)
           next({ ...to, replace: true })
@@ -45,6 +49,7 @@ router.beforeEach(async(to, from, next) => {
       }
     }
   } else {
+    store.dispatch('settings/SET_SETTINGS_LOADED', true)
     if (whiteList.indexOf(to.path) !== -1) {
       next()
     } else {
