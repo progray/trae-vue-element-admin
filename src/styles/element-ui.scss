@@ -82,3 +82,278 @@
 .el-range-separator {
   box-sizing: content-box;
 }
+
+// ==================== 动态样式支持 ====================
+
+// 按钮样式
+.el-button {
+  padding: var(--button-padding, 12px 20px) !important;
+  border-radius: var(--card-border-radius, 4px) !important;
+  transition: all 0.3s ease;
+}
+
+.el-button--mini {
+  padding: calc(var(--button-padding, 12px 20px)/2) !important;
+}
+
+.el-button--small {
+  padding: calc(var(--button-padding, 12px 20px)*0.75) !important;
+}
+
+// 表格行高
+.el-table {
+  .el-table__row {
+    height: var(--table-row-height, 48px);
+  }
+  
+  th.el-table__cell,
+  td.el-table__cell {
+    padding: calc(var(--table-row-height, 48px)/6) 0;
+    line-height: calc(var(--table-row-height, 48px)*0.6);
+  }
+}
+
+// 输入框样式
+.el-input__inner {
+  padding: var(--input-padding, 0 15px) !important;
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+.el-textarea__inner {
+  padding: calc(var(--input-padding, 0 15px)/1.5) !important;
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+.el-select .el-input__inner {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// Card样式
+.el-card {
+  border-radius: var(--card-border-radius, 4px) !important;
+  overflow: hidden;
+}
+
+.el-card__header {
+  border-radius: var(--card-border-radius, 4px) var(--card-border-radius, 4px) 0 0;
+}
+
+// 对话框样式
+.el-dialog {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+.el-dialog__header {
+  border-radius: var(--card-border-radius, 4px) var(--card-border-radius, 4px) 0 0;
+}
+
+// 消息提示框
+.el-message-box {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 下拉菜单
+.el-dropdown-menu {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 日期选择器
+.el-date-editor {
+  .el-input__inner {
+    border-radius: var(--card-border-radius, 4px) !important;
+  }
+}
+
+.el-picker-panel {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 面包屑
+.el-breadcrumb {
+  &.breadcrumb-hidden {
+    display: none;
+  }
+}
+
+// 多页签
+.el-tabs__nav-wrap {
+  border-radius: var(--card-border-radius, 4px) var(--card-border-radius, 4px) 0 0;
+}
+
+.el-tabs__item {
+  border-radius: var(--card-border-radius, 4px) var(--card-border-radius, 4px) 0 0;
+}
+
+// 分页
+.el-pagination {
+  button {
+    border-radius: var(--card-border-radius, 4px) !important;
+  }
+  
+  .el-pager li {
+    border-radius: var(--card-border-radius, 4px) !important;
+  }
+}
+
+// 进度条
+.el-progress-bar__inner {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 开关
+.el-switch__core {
+  border-radius: calc(var(--card-border-radius, 4px)*5) !important;
+}
+
+// 滑块
+.el-slider__runway,
+.el-slider__bar,
+.el-slider__button {
+  border-radius: calc(var(--card-border-radius, 4px)*5) !important;
+}
+
+// 上传组件
+.el-upload-dragger {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 徽章
+.el-badge__content {
+  border-radius: calc(var(--card-border-radius, 4px)*5) !important;
+}
+
+// 时间线
+.el-timeline-item__node {
+  border-radius: calc(var(--card-border-radius, 4px)*5) !important;
+}
+
+// 头像
+.el-avatar {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 空状态
+.el-empty__description {
+  color: #909399;
+}
+
+// 加载
+.el-loading-mask {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 抽屉
+.el-drawer {
+  border-radius: var(--card-border-radius, 4px) 0 0 var(--card-border-radius, 4px) !important;
+}
+
+// 气泡卡片
+.el-popover {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 工具提示
+.el-tooltip__popper {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 表单
+.el-form-item__content {
+  line-height: var(--table-row-height, 48px);
+}
+
+// 步骤条
+.el-step__title {
+  line-height: var(--table-row-height, 48px);
+}
+
+// 级联选择器
+.el-cascader-menu {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 颜色选择器
+.el-color-dropdown {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 转移框
+.el-transfer-panel {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 树
+.el-tree-node__content {
+  height: var(--table-row-height, 48px);
+  line-height: var(--table-row-height, 48px);
+}
+
+// 虚拟滚动
+.el-virtual-list__item {
+  height: var(--table-row-height, 48px);
+  line-height: var(--table-row-height, 48px);
+}
+
+// 折叠面板
+.el-collapse-item__header,
+.el-collapse-item__wrap {
+  border-radius: var(--card-border-radius, 4px);
+}
+
+// 分割线
+.el-divider {
+  margin: calc(var(--table-row-height, 48px)/2) 0;
+}
+
+// 标签
+.el-tag {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 警告
+.el-alert {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 通知
+.el-notification {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 消息
+.el-message {
+  border-radius: var(--card-border-radius, 4px) !important;
+}
+
+// 导航菜单特殊处理 - 右侧侧边栏菜单弹出方向
+.menu-popper-left {
+  .el-menu--popup {
+    left: auto !important;
+    right: 100% !important;
+    transform-origin: right center !important;
+  }
+}
+
+// 适配紧凑模式
+.ui-density-compact {
+  --button-padding: 8px 12px;
+  --table-row-height: 36px;
+  --input-padding: 0 10px;
+}
+
+// 适配舒适模式
+.ui-density-comfortable {
+  --button-padding: 16px 28px;
+  --table-row-height: 60px;
+  --input-padding: 0 20px;
+}
+
+// 圆角模式
+.border-radius-round {
+  --card-border-radius: 20px;
+}
+
+.border-radius-square {
+  --card-border-radius: 0px;
+}
+
