@@ -1,7 +1,36 @@
 <template>
   <div class="navbar">
-    <hamburger :toggle-click="toggleSideBar" :is-active="sidebar.opened" class="hamburger-container" />
-    <breadcrumb class="breadcrumb-container" />
+    <hamburger
+      v-if="layoutMode !== 'top'"
+      :toggle-click="toggleSideBar"
+      :is-active="sidebar.opened"
+      class="hamburger-container"
+    />
+
+    <transition name="fade-transition">
+      <div v-if="layoutMode === 'top'" class="top-menu-container">
+        <div v-if="showLogo" class="logo-top">
+          <img :src="logoImg" class="logo-img">
+          <span class="logo-text">{{ title }}</span>
+        </div>
+        <el-menu
+          :default-active="activeMenu"
+          mode="horizontal"
+          :background-color="variables.menuBg"
+          :text-color="variables.menuText"
+          :active-text-color="variables.menuActiveText"
+        >
+          <template v-for="route in permission_routes">
+            <template v-if="!route.hidden">
+              <top-menu-item :key="route.path" :item="route" :base-path="route.path" />
+            </template>
+          </template>
+        </el-menu>
+      </div>
+    </transition>
+
+    <breadcrumb v-if="showBreadcrumb && layoutMode !== 'top'" class="breadcrumb-container" />
+
     <div class="right-menu">
       <template v-if="device!=='mobile'">
         <search class="right-menu-item" />
@@ -32,31 +61,61 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { mapGetters, mapState } from 'vuex'
 import Breadcrumb from '@/components/Breadcrumb'
 import Hamburger from '@/components/Hamburger'
 import Screenfull from '@/components/Screenfull'
 import SizeSelect from '@/components/SizeSelect'
 import LangSelect from '@/components/LangSelect'
 import Search from '@/components/HeaderSearch'
+import TopMenuItem from './TopMenuItem'
+import variables from '@/styles/variables.scss'
+import defaultSettings from '@/settings'
+import { generateTitle } from '@/utils/i18n'
 
 export default {
+  name: 'Navbar',
   components: {
     Breadcrumb,
     Hamburger,
     Screenfull,
     SizeSelect,
     LangSelect,
-    Search
+    Search,
+    TopMenuItem
   },
   computed: {
     ...mapGetters([
       'sidebar',
       'avatar',
-      'device'
-    ])
+      'device',
+      'permission_routes'
+    ]),
+    ...mapState({
+      layoutMode: state => state.settings.layoutMode,
+      showBreadcrumb: state => state.settings.showBreadcrumb,
+      showLogo: state => state.settings.sidebarLogo
+    }),
+    variables() {
+      return variables
+    },
+    title() {
+      return defaultSettings.title
+    },
+    logoImg() {
+      return 'https://wpimg.wallstcn.com/69a1c46c-eb1c-4b46-8bd4-e19cbaa51fa8.png'
+    },
+    activeMenu() {
+      const route = this.$route
+      const { meta, path } = route
+      if (meta.activeMenu) {
+        return meta.activeMenu
+      }
+      return path
+    }
   },
   methods: {
+    generateTitle,
     toggleSideBar() {
       this.$store.dispatch('app/toggleSideBar')
     },
@@ -67,6 +126,78 @@ export default {
   }
 }
 </script>
+
+<style rel="stylesheet/scss" lang="scss" scoped>
+  @import "~@/styles/variables.scss";
+
+  .top-menu-container {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-left: 20px;
+
+    .logo-top {
+      display: flex;
+      align-items: center;
+      margin-right: 20px;
+      padding-right: 20px;
+      border-right: 1px solid rgba(0, 0, 0, 0.1);
+
+      .logo-img {
+        width: 32px;
+        height: 32px;
+        vertical-align: middle;
+      }
+
+      .logo-text {
+        margin-left: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #303133;
+        white-space: nowrap;
+      }
+    }
+
+    .el-menu {
+      border: none;
+      background: transparent !important;
+      height: 100%;
+    }
+
+    .el-menu-item,
+    .el-submenu__title {
+      height: 100%;
+      line-height: 50px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+
+      &:hover {
+        background-color: rgba(64, 158, 255, 0.1) !important;
+      }
+
+      &.is-active {
+        border-bottom-color: $menuActiveText;
+      }
+    }
+
+    .el-submenu {
+      height: 100%;
+
+      .el-menu {
+        background: #fff !important;
+      }
+    }
+  }
+
+  .fade-transition-enter-active,
+  .fade-transition-leave-active {
+    transition: opacity 0.3s ease;
+  }
+  .fade-transition-enter,
+  .fade-transition-leave-to {
+    opacity: 0;
+  }
+</style>
 
 <style rel="stylesheet/scss" lang="scss" scoped>
   .navbar {

@@ -8,7 +8,7 @@
       </app-link>
     </template>
 
-    <el-submenu v-else ref="subMenu" :index="resolvePath(item.path)">
+    <el-submenu v-else ref="subMenu" :index="resolvePath(item.path)" :popper-class="popperClass">
       <template slot="title">
         <item v-if="item.meta" :icon="item.meta && item.meta.icon" :title="generateTitle(item.meta.title)" />
       </template>
@@ -18,6 +18,7 @@
         :is-nest="true"
         :item="child"
         :base-path="resolvePath(child.path)"
+        :sidebar-position="sidebarPosition"
         class="nest-menu"
       />
     </el-submenu>
@@ -48,11 +49,20 @@ export default {
     basePath: {
       type: String,
       default: ''
+    },
+    sidebarPosition: {
+      type: String,
+      default: 'left'
     }
   },
   data() {
     this.onlyOneChild = null
     return {}
+  },
+  computed: {
+    popperClass() {
+      return this.sidebarPosition === 'right' ? 'menu-popper-left' : ''
+    }
   },
   methods: {
     hasOneShowingChild(children = [], parent) {

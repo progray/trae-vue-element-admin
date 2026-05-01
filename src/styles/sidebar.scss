@@ -3,14 +3,15 @@
   // 主体区域 Main container
   .main-container {
     min-height: 100%;
-    transition: margin-left .28s;
+    transition: margin-left .28s, margin-right .28s;
     margin-left: $sideBarWidth;
+    margin-right: 0;
     position: relative;
   }
 
   // 侧边栏 Sidebar container
   .sidebar-container {
-    transition: width 0.28s;
+    transition: width 0.28s, left 0.28s, right 0.28s;
     width: $sideBarWidth !important;
     height: 100%;
     position: fixed;
@@ -18,6 +19,7 @@
     top: 0;
     bottom: 0;
     left: 0;
+    right: auto;
     z-index: 1001;
     overflow: hidden;
 
@@ -91,6 +93,24 @@
     }
   }
 
+  // 右侧侧边栏样式
+  .sidebar-right {
+    .sidebar-container {
+      left: auto;
+      right: 0;
+      
+      .el-scrollbar__bar.is-vertical {
+        left: 0px;
+        right: auto;
+      }
+    }
+    
+    .main-container {
+      margin-left: 0;
+      margin-right: $sideBarWidth;
+    }
+  }
+
   .hideSidebar {
     .sidebar-container {
       width: 54px !important;
@@ -98,6 +118,14 @@
 
     .main-container {
       margin-left: 54px;
+      margin-right: 0;
+    }
+    
+    &.sidebar-right {
+      .main-container {
+        margin-left: 0;
+        margin-right: 54px;
+      }
     }
 
     .svg-icon {
@@ -156,6 +184,7 @@
   .mobile {
     .main-container {
       margin-left: 0px;
+      margin-right: 0px;
     }
 
     .sidebar-container {
@@ -168,6 +197,12 @@
         pointer-events: none;
         transition-duration: 0.3s;
         transform: translate3d(-$sideBarWidth, 0, 0);
+      }
+      
+      &.sidebar-right {
+        .sidebar-container {
+          transform: translate3d($sideBarWidth, 0, 0);
+        }
       }
     }
   }
@@ -216,3 +251,16 @@
     }
   }
 }
+
+// 右侧侧边栏菜单弹出方向
+.menu-popper-left {
+  .el-menu--popup {
+    transform-origin: right center !important;
+  }
+}
+
+// 确保子菜单不会超出屏幕
+.el-menu--popup {
+  max-width: calc(100vw - 100px);
+}
+
